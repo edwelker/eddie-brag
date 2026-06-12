@@ -1,0 +1,48 @@
+pre-commit:
+  commands:
+    go-fmt:
+      glob: "*.go"
+      run: gofmt -l -w {staged_files}
+
+    goimports:
+      glob: "*.go"
+      run: |
+        export PATH="$HOME/go/bin:$PATH"
+        if ! command -v goimports &> /dev/null; then
+          go install golang.org/x/tools/cmd/goimports@latest
+        fi
+        goimports -l -w .
+
+    go-vet:
+      glob: "*.go"
+      run: go vet ./...
+
+    golangci-lint:
+      glob: "*.go"
+      run: |
+        export PATH="$HOME/go/bin:$PATH"
+        if ! command -v golangci-lint &> /dev/null; then
+          go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
+        fi
+        golangci-lint run
+
+    go-build:
+      glob: "*.go"
+      run: go build -o /dev/null ./cmd/brag/
+
+    go-test-coverage:
+      glob: "*.go"
+      run: |
+        go test ./internal/... -coverprofile=coverage.out -covermode=atomic
+        coverage=$(go tool cover -func=coverage.out | grep total | awk '{print substr($3, 1, length($3)-1)}')
+        echo "Coverage: ${coverage}%"
+        threshold=80
+        if (( $(echo "$coverage < $threshold" | bc -l) )); then
+          echo "Coverage ${coverage}% below ${threshold}%"
+          exit 1
+        fi
+
+post-commit:
+  commands:
+    install:
+      run: go install ./cmd/brag/
