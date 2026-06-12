@@ -403,27 +403,21 @@ func TestGetYearRange(t *testing.T) {
 }
 
 func TestGetCurrentPeriod(t *testing.T) {
-	// Test with a known role start date
 	roleStart := time.Date(2026, 3, 30, 0, 0, 0, 0, time.Local)
+	daysSince := int(time.Since(roleStart).Hours() / 24)
 
-	// As of 2026-05-20, we're 51 days in
-	// Week: 51/7 + 1 = 8
-	// Month: 51/30 + 1 = 2
-	// Year: 51/365 + 1 = 1
+	wantWeek := (daysSince / 7) + 1
+	wantMonth := (daysSince / 30) + 1
+	wantYear := (daysSince / 365) + 1
 
-	week := GetCurrentWeek(roleStart)
-	if week < 7 || week > 9 {
-		t.Errorf("GetCurrentWeek() = %d, expected between 7-9", week)
+	if got := GetCurrentWeek(roleStart); got != wantWeek {
+		t.Errorf("GetCurrentWeek() = %d, want %d", got, wantWeek)
 	}
-
-	month := GetCurrentMonth(roleStart)
-	if month < 1 || month > 3 {
-		t.Errorf("GetCurrentMonth() = %d, expected between 1-3", month)
+	if got := GetCurrentMonth(roleStart); got != wantMonth {
+		t.Errorf("GetCurrentMonth() = %d, want %d", got, wantMonth)
 	}
-
-	year := GetCurrentYear(roleStart)
-	if year != 1 {
-		t.Errorf("GetCurrentYear() = %d, want 1", year)
+	if got := GetCurrentYear(roleStart); got != wantYear {
+		t.Errorf("GetCurrentYear() = %d, want %d", got, wantYear)
 	}
 }
 
