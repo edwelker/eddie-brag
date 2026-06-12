@@ -80,6 +80,11 @@ func GetCurrentYear(roleStart time.Time) int {
 	return (daysSince / 365) + 1
 }
 
+// GetTenure returns the formatted tenure string for the given role start date.
+func GetTenure(roleStart time.Time) string {
+	return getTenure(roleStart)
+}
+
 func getTenure(roleStart time.Time) string {
 	now := time.Now()
 

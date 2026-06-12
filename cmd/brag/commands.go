@@ -679,6 +679,15 @@ func handleExport() {
 	}
 }
 
+func handleTenure() {
+	doc, err := readDocForDates()
+	if err != nil {
+		fmt.Printf("Error: %v\n", err)
+		os.Exit(1)
+	}
+	fmt.Println(brag.GetTenure(doc.RoleStartDate))
+}
+
 func handleConfig() {
 	if len(os.Args) < 3 {
 		fmt.Println("Usage: brag config start-date <YYYY-MM-DD>")

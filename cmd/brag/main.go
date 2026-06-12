@@ -34,6 +34,8 @@ func main() {
 		handleClear()
 	case "export":
 		handleExport()
+	case "tenure":
+		handleTenure()
 	case "config":
 		handleConfig()
 	case "help":

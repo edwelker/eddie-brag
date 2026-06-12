@@ -17,6 +17,7 @@ func printUsage() {
 	fmt.Println("  remove <id>    Remove an entry by ID")
 	fmt.Println("  clear          Clear all entries (with confirmation)")
 	fmt.Println("  export         Export entries to file (csv, json, txt)")
+	fmt.Println("  tenure         Show how long you've been in this role")
 	fmt.Println("  config         Update configuration (e.g., role start date)")
 	fmt.Println("  help [cmd]     Show detailed help for a command")
 	fmt.Println()
