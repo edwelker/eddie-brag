@@ -204,4 +204,3 @@ func parseDuration(s string) (time.Duration, error) {
 	// unit is guaranteed to be [dwmy] from regex, so this is unreachable
 	return 0, fmt.Errorf("unknown unit: %s", unit)
 }
-// test
