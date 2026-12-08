@@ -46,3 +46,9 @@ post-commit:
   commands:
     install:
       run: go install ./cmd/brag/
+
+commit-msg:
+  commands:
+    no-ai-coauthor:
+      # Public repo: drop AI co-author trailers (Claude, Copilot) from the message.
+      run: perl -i -ne 'print unless /^co-authored-by:.*(claude|copilot|anthropic)/i' {1}
